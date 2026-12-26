@@ -3,7 +3,6 @@
 // Uses the Supabase secret key server-side only (Vercel env vars); the app
 // itself never sees it. GET returns the shared state (empty when none yet);
 // POST replaces it, first snapshotting the previous version under backups/.
-const { requireLogin } = require('./_auth');
 const BUCKET = 'mfm-data';
 const FILE = 'floormap.json';
 
@@ -17,7 +16,8 @@ function sb(path, opts = {}) {
 }
 
 module.exports = async (req, res) => {
-  if (!requireLogin(req, res)) return;
+  // Open by the owner's choice: no passcode. Anyone with the link can read/write.
+  res.setHeader('Cache-Control', 'no-store');
   try {
     if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) {
       res.status(500).json({ error: 'sync not configured' });

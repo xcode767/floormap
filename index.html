@@ -323,17 +323,6 @@
   .rs-row button.red[aria-pressed="true"] { background: #dc2626; border-color: #dc2626; }
   .rs-head { display: flex; align-items: center; justify-content: space-between; font-weight: 800; }
 
-  /* ---------- Login ---------- */
-  .gate { position: fixed; inset: 0; z-index: 50; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; padding: 24px; overflow: auto; }
-  .gate form { width: 100%; max-width: 340px; }
-  .gate img { width: 56px; height: 56px; border-radius: 14px; }
-  .gate h1 { font-size: 22px; margin: 16px 0 6px; }
-  .gate p { margin: 0 0 18px; line-height: 1.6; color: #cbd5e1; font-size: 14px; }
-  .gate label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-  .gate input { width: 100%; height: 50px; padding: 0 14px; border-radius: 12px; border: none; background: #fff; color: var(--text); }
-  .gate button { width: 100%; height: 50px; margin-top: 12px; }
-  .gate .gate-err { color: #fecaca; min-height: 22px; margin: 8px 0 0; }
-  .gate .gate-lang { background: transparent; border: none; color: #cbd5e1; }
 
   /* ---------- Move by scanning ---------- */
   .scan-video { position: relative; border-radius: 14px; overflow: hidden; background: #0f172a; height: min(46vh, 340px); }
@@ -583,7 +572,6 @@
         <button class="menu-item" id="keyBtn"><svg class="ico"><use href="#i-key"/></svg><span><span data-i18n="aiSettings"></span><small id="aiStatusText"></small></span></button>
         <button class="menu-item " id="langMenuBtn"><svg class="ico"><use href="#i-globe"/></svg><span data-i18n="language"></span></button>
         <button class="menu-item " id="sampleMenuBtn"><svg class="ico"><use href="#i-sample"/></svg><span data-i18n="trySample"></span></button>
-        <button class="menu-item hidden" id="logoutBtn"><svg class="ico"><use href="#i-key"/></svg><span data-i18n="logout"></span></button>
       </div>
     </details>
     <p class="meta" id="localOnlyNote" data-i18n="localOnly"></p>
@@ -932,19 +920,6 @@
   </div>
 </div>
 
-<!-- Login -->
-<div class="gate hidden" id="loginGate">
-  <form id="loginForm">
-    <img src="icons/icon-192.png" alt="">
-    <h1 data-i18n="appName"></h1>
-    <p data-i18n="loginText"></p>
-    <label for="loginCode" data-i18n="loginLabel"></label>
-    <input id="loginCode" type="password" autocomplete="current-password" required>
-    <p class="gate-err" id="loginError" role="alert"></p>
-    <button class="btn-primary" id="loginSubmit" data-i18n="loginBtn"></button>
-    <button type="button" class="gate-lang" id="loginLang" data-i18n="loginLang"></button>
-  </form>
-</div>
 
 <script>
 (async function () {
@@ -1166,14 +1141,11 @@
     scanDone: '{n}を{p}に移動しました。続けて読み取れます。', scanSame: '{n}はすでに{p}にあります。', scanUnknown: 'このアプリのラベルではありません。', scanNoShelf: 'この棚はラックの設定にありません。設定を確認するか、棚ラベルを印刷し直してください。',
     scanNoCamera: 'カメラを使えません。ブラウザの設定でカメラを許可するか、棚を手で選んでください。', scanNoLib: '読み取り機能を読み込めません。一度インターネットに接続してください。',
     scanUndone: '移動を取り消しました。', scanManual: '棚を手で選ぶ', scanReset: 'やり直す', printShelves: '棚のQRラベルを印刷', shelfLabelNote: '資材を置いたらスキャン',
-    loginText: '社内用のアプリです。共有パスコードを入力してください。', loginLabel: 'パスコード', loginBtn: 'ログイン', loginLang: 'English', logout: 'ログアウト',
-    loginWrong: 'パスコードが違います。', loginMany: '試行回数が多すぎます。15分ほど待ってください。', loginNet: '接続できません。インターネット接続を確認してください。',
     stTop: '上', stLow: '下', stackTop: '▲ 上（先に取る）', stackBottom: '▼ 下（パレット側）', stackHint: '▲▼を押して、実際に積んである順番に合わせてください。新しく置いた資材は一番上に入ります。', stackSort: '積み順を変える', stackUp: '上へ', stackDown: '下へ',
     moveFirst: '⚠ 先に上の{n}件を動かしてください：{names}', aboveShort: '上に{n}件',
     rackSetup: 'ラックの設定', rackSetupHint: '実際のラックに合わせて列と段を設定します。棚ラベルは設定が終わってから印刷してください。', rackAdd: '＋ ラックを追加',
     rsColor: '色', rsRed: '赤', rsBlue: '青', rsCols: '列', rsLevels: '段', rsPin: '地図', rsPinSet: '位置を決める', rsPinMove: '位置を変える', rsPlace: 'ラック{L}の位置を地図でタップ',
     rsNeedLevel: '段を1つ以上選んでください。', rsLose: '変更すると{n}件の資材が「未設定」になります（資材は消えません）。続けますか？',
-    loginNeeded: 'ログインが必要です', loginSetup: 'クラウド同期は停止中です。VercelでAPP_PASSCODE（8文字以上）を設定してください。',
   });
   Object.assign(I18N.en, {
     searchShort: 'Search materials', tabAdd: 'Add', grpPrint: 'Print', grpFloor: 'Floor setup', moreFields: 'More (category, spot, notes)',
@@ -1184,14 +1156,11 @@
     scanDone: 'Moved {n} to {p}. You can scan the next one.', scanSame: '{n} is already at {p}.', scanUnknown: 'That is not a label from this app.', scanNoShelf: 'This shelf is not in the rack setup. Check the setup or print the shelf labels again.',
     scanNoCamera: 'The camera is not available. Allow it in the browser settings, or choose the shelf by hand.', scanNoLib: 'The scanner could not load. Connect to the internet once.',
     scanUndone: 'Move undone.', scanManual: 'Choose shelf by hand', scanReset: 'Start over', printShelves: 'Print shelf QR labels', shelfLabelNote: 'Scan after placing material',
-    loginText: 'This app is for staff. Enter the shared passcode.', loginLabel: 'Passcode', loginBtn: 'Log in', loginLang: '日本語', logout: 'Log out',
-    loginWrong: 'Wrong passcode.', loginMany: 'Too many tries. Wait about 15 minutes.', loginNet: 'Cannot connect. Check the internet connection.',
     stTop: 'TOP', stLow: 'LOW', stackTop: '▲ Top (take first)', stackBottom: '▼ Bottom (pallet side)', stackHint: 'Tap ▲▼ to match the real pile. Newly placed material goes on top.', stackSort: 'Change stack order', stackUp: 'Up', stackDown: 'Down',
     moveFirst: '⚠ Move these {n} on top first: {names}', aboveShort: '{n} on top',
     rackSetup: 'Rack setup', rackSetupHint: 'Match the columns and levels to the real racks. Print shelf labels after this is right.', rackAdd: '+ Add rack',
     rsColor: 'Color', rsRed: 'Red', rsBlue: 'Blue', rsCols: 'Cols', rsLevels: 'Levels', rsPin: 'Map', rsPinSet: 'Set position', rsPinMove: 'Change position', rsPlace: 'Tap where Rack {L} is on the map',
     rsNeedLevel: 'Choose at least one level.', rsLose: '{n} materials will become "not set" (nothing is deleted). Continue?',
-    loginNeeded: 'Login needed', loginSetup: 'Cloud sync is off. Set APP_PASSCODE (8+ characters) in Vercel.',
   });
   let lang = localStorage.getItem('mfm-lang') || 'ja';
   const t = (k, vars = {}) => String(I18N[lang][k] ?? I18N.en[k] ?? k).replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '');
@@ -2176,7 +2145,6 @@ Reply with JSON only, in exactly this shape:
     if ((out.res.status === 429 || out.res.status === 503) && geminiModel() !== 'gemini-3.5-flash-lite') {
       try { out = await call('gemini-3.5-flash-lite'); } catch (e) { /* keep the first result */ }
     }
-    if (aiProxy() && out.res.status === 401) { showLogin(); throw new Error(t('loginNeeded')); }
     return out;
   }
   async function detectWithGemini(src) {
@@ -3228,8 +3196,6 @@ Ignore the date, worker name, signatures and any totals. If a row's handwriting 
     setCloudStatus(t('syncing'));
     try {
       const res = await fetch('/api/sync');
-      if (res.status === 401) { showLogin(); setCloudStatus(t('loginNeeded')); return; }
-      if (res.status === 503) { setCloudStatus(t('loginSetup')); toast(t('loginSetup')); return; }
       if (!res.ok) throw new Error('sync ' + res.status);
       const cloud = await res.json();
       const original = { floors: (cloud.floors || []).map(r => ({ ...r })), items: (cloud.items || []).map(r => ({ ...r })), tombs: cloud.tombs || [] };
@@ -3273,7 +3239,6 @@ Ignore the date, worker name, signatures and any totals. If a row's handwriting 
     if ($('cloudStatus')) $('cloudStatus').style.display = 'none';
   } else {
     $('localOnlyNote').classList.add('hidden');
-    $('logoutBtn').classList.remove('hidden');
     setTimeout(() => { syncNow().catch(() => {}); }, 50);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleCloudSync(); });
   }
@@ -3412,31 +3377,6 @@ Ignore the date, worker name, signatures and any totals. If a row's handwriting 
     renderSlipHistory();
     renderInv(); renderMap();
     toast(t('slipApplied', { n }));
-  };
-
-  // ======================================================================
-  // Login (shared passcode, checked on the server)
-  // ======================================================================
-  function showLogin() {
-    if (!$('loginGate').classList.contains('hidden')) return;
-    $('loginError').textContent = ''; $('loginCode').value = '';
-    $('loginGate').classList.remove('hidden');
-    $('loginCode').focus();
-  }
-  $('loginForm').onsubmit = async e => {
-    e.preventDefault();
-    const btn = $('loginSubmit'); btn.disabled = true; $('loginError').textContent = '';
-    try {
-      const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passcode: $('loginCode').value }) });
-      if (res.ok) { $('loginGate').classList.add('hidden'); $('loginCode').value = ''; syncNow(); }
-      else $('loginError').textContent = t(res.status === 401 ? 'loginWrong' : res.status === 429 ? 'loginMany' : res.status === 503 ? 'loginSetup' : 'loginNet');
-    } catch (err) { $('loginError').textContent = t('loginNet'); }
-    finally { btn.disabled = false; }
-  };
-  $('loginLang').onclick = toggleLang;
-  $('logoutBtn').onclick = async () => {
-    try { if (!(await fetch('/api/login', { method: 'DELETE' })).ok) throw new Error('logout'); } catch (e) { toast(t('loginNet')); return; }
-    close('menuOverlay'); showLogin();
   };
 
   // ======================================================================

@@ -1,6 +1,6 @@
 // Offline support: keeps the app's own files on the device so it opens without internet.
 // Bump VERSION whenever you change index.html so phones pick up the new version.
-const VERSION = 'mfm-v42';
+const VERSION = 'mfm-v43';
 const FILES = [
   './',
   './index.html',

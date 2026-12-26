@@ -2,20 +2,22 @@
 // Holds the Gemini API key as a Vercel environment variable (GEMINI_API_KEY)
 // so phones never need the key typed in. Forwards the request body to Google
 // and passes the reply straight back.
-const { requireLogin } = require('./_auth');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: { message: 'POST only' } });
     return;
   }
-  if (!requireLogin(req, res)) return;
+  // Open by the owner's choice: no passcode. The key stays server-side;
+  // only the app's own models may be called, to limit quota abuse.
+  res.setHeader('Cache-Control', 'no-store');
   const key = process.env.GEMINI_API_KEY;
   if (!key) {
     res.status(500).json({ error: { message: 'Server key is not configured' } });
     return;
   }
-  const model = String((req.query && req.query.model) || 'gemini-3.8-flash').replace(/[^a-zA-Z0-9.\-]/g, '');
+  const MODELS = ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-4-carbon', 'gemini-3.5-flash-lite'];
+  const model = MODELS.includes(req.query && req.query.model) ? req.query.model : 'gemini-3.8-flash';
   let body = req.body;
   if (body == null) {
     const chunks = [];

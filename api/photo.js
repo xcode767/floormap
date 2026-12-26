@@ -1,11 +1,11 @@
 // Photos are stored one file each, named by the SHA-256 of their content, so the
 // shared inventory file stays small (Vercel limits one request to about 4.5 MB).
 const crypto = require('crypto');
-const { requireLogin } = require('./_auth');
 const BUCKET = 'mfm-data';
 
 module.exports = async (req, res) => {
-  if (!requireLogin(req, res)) return;
+  // Open by the owner's choice: no passcode. Anyone with the link can read/write.
+  res.setHeader('Cache-Control', 'no-store');
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) { res.status(500).json({ error: 'sync not configured' }); return; }
   const id = String((req.query && req.query.id) || '');
