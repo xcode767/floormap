@@ -298,6 +298,21 @@
   details.more > summary { padding: 14px 2px; font-weight: 700; font-size: 14px; color: #334155; cursor: pointer; }
   details.more > .menu-group:first-of-type { margin-top: 0; }
 
+  /* ---------- Stack order ---------- */
+  .st-tag { display: inline-block; margin-right: 4px; padding: 0 5px; border-radius: 4px; background: #facc15; color: #111827 !important; font-size: 11px !important; font-weight: 800 !important; line-height: 1.5; }
+  .st-tag.low { background: #e2e8f0; color: #334155 !important; }
+  .rk-btns { display: flex; gap: 4px; flex: none; }
+  .rk-cell.empty .rk-btns { flex: 1; }
+  .rk-sort { flex: 1; min-width: 0; min-height: 32px; padding: 0; border-radius: 7px; font-size: 14px; background: #fef9c3; border-color: #facc15; }
+  .st-note { margin-top: 10px; padding: 12px; border-radius: 12px; background: #fff7ed; border: 1px solid #fdba74; color: #7c2d12; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  #itemAbove { margin: 0 0 12px; }
+  .st-row { display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; background: #fff; }
+  .st-row.now { border-color: var(--primary); background: var(--primary-soft); }
+  .st-row .nm { flex: 1; min-width: 0; font-weight: 800; font-size: 16px; overflow-wrap: anywhere; }
+  .st-row .nm small { display: block; font-weight: 500; font-size: 13px; color: #475569; }
+  .st-row button { width: 48px; height: 48px; padding: 0; font-size: 18px; flex: none; }
+  .st-end { text-align: center; font-size: 13px; font-weight: 700; color: #475569; margin: 6px 0; }
+
   /* ---------- Rack setup ---------- */
   .rs-card { border: 1px solid var(--line); border-left: 6px solid #0b63ce; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
   .rs-card.red { border-left-color: #dc2626; }
@@ -460,6 +475,7 @@
 <div class="overlay" id="itemOverlay">
   <div class="sheet">
     <div class="sheet-head"><h2><span id="itemTitle"></span><span id="itemStatus"></span></h2><button class="close-btn" id="itemCloseBtn"><svg class="ico sm"><use href="#i-x"/></svg></button></div>
+    <div class="st-note hidden" id="itemAbove"></div>
     <div class="photo-box" id="photoBox">
       <svg class="ico empty-hint" style="width:34px;height:34px"><use href="#i-camera"/></svg>
       <span class="empty-hint" data-i18n="tapPhoto"></span>
@@ -883,6 +899,7 @@
       <div class="scan-step" id="scanStepItem"><small data-i18n="scanStep1"></small><b id="scanItemName"></b></div>
       <div class="scan-step" id="scanStepShelf"><small data-i18n="scanStep2"></small><b id="scanShelfName"></b></div>
     </div>
+    <div class="st-note hidden" id="scanAbove"></div>
     <div class="scan-msg" id="scanMsg" role="status"></div>
     <div class="actions">
       <button id="scanUndoBtn" class="hidden" data-i18n="undo"></button>
@@ -890,6 +907,17 @@
       <span class="grow"></span>
       <button id="scanResetBtn" data-i18n="scanReset"></button>
     </div>
+  </div>
+</div>
+
+<!-- Stack order of one shelf -->
+<div class="overlay" id="stackOverlay">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="stackTitle"></h2><button class="close-btn" id="stackClose"><svg class="ico sm"><use href="#i-x"/></svg></button></div>
+    <p class="note" style="margin-top:0" data-i18n="stackHint"></p>
+    <div class="st-end" style="margin-top:12px" data-i18n="stackTop"></div>
+    <div id="stackList"></div>
+    <div class="st-end" data-i18n="stackBottom"></div>
   </div>
 </div>
 
@@ -1140,6 +1168,8 @@
     scanUndone: '移動を取り消しました。', scanManual: '棚を手で選ぶ', scanReset: 'やり直す', printShelves: '棚のQRラベルを印刷', shelfLabelNote: '資材を置いたらスキャン',
     loginText: '社内用のアプリです。共有パスコードを入力してください。', loginLabel: 'パスコード', loginBtn: 'ログイン', loginLang: 'English', logout: 'ログアウト',
     loginWrong: 'パスコードが違います。', loginMany: '試行回数が多すぎます。15分ほど待ってください。', loginNet: '接続できません。インターネット接続を確認してください。',
+    stTop: '上', stLow: '下', stackTop: '▲ 上（先に取る）', stackBottom: '▼ 下（パレット側）', stackHint: '▲▼を押して、実際に積んである順番に合わせてください。新しく置いた資材は一番上に入ります。', stackSort: '積み順を変える', stackUp: '上へ', stackDown: '下へ',
+    moveFirst: '⚠ 先に上の{n}件を動かしてください：{names}', aboveShort: '上に{n}件',
     rackSetup: 'ラックの設定', rackSetupHint: '実際のラックに合わせて列と段を設定します。棚ラベルは設定が終わってから印刷してください。', rackAdd: '＋ ラックを追加',
     rsColor: '色', rsRed: '赤', rsBlue: '青', rsCols: '列', rsLevels: '段', rsPin: '地図', rsPinSet: '位置を決める', rsPinMove: '位置を変える', rsPlace: 'ラック{L}の位置を地図でタップ',
     rsNeedLevel: '段を1つ以上選んでください。', rsLose: '変更すると{n}件の資材が「未設定」になります（資材は消えません）。続けますか？',
@@ -1156,6 +1186,8 @@
     scanUndone: 'Move undone.', scanManual: 'Choose shelf by hand', scanReset: 'Start over', printShelves: 'Print shelf QR labels', shelfLabelNote: 'Scan after placing material',
     loginText: 'This app is for staff. Enter the shared passcode.', loginLabel: 'Passcode', loginBtn: 'Log in', loginLang: '日本語', logout: 'Log out',
     loginWrong: 'Wrong passcode.', loginMany: 'Too many tries. Wait about 15 minutes.', loginNet: 'Cannot connect. Check the internet connection.',
+    stTop: 'TOP', stLow: 'LOW', stackTop: '▲ Top (take first)', stackBottom: '▼ Bottom (pallet side)', stackHint: 'Tap ▲▼ to match the real pile. Newly placed material goes on top.', stackSort: 'Change stack order', stackUp: 'Up', stackDown: 'Down',
+    moveFirst: '⚠ Move these {n} on top first: {names}', aboveShort: '{n} on top',
     rackSetup: 'Rack setup', rackSetupHint: 'Match the columns and levels to the real racks. Print shelf labels after this is right.', rackAdd: '+ Add rack',
     rsColor: 'Color', rsRed: 'Red', rsBlue: 'Blue', rsCols: 'Cols', rsLevels: 'Levels', rsPin: 'Map', rsPinSet: 'Set position', rsPinMove: 'Change position', rsPlace: 'Tap where Rack {L} is on the map',
     rsNeedLevel: 'Choose at least one level.', rsLose: '{n} materials will become "not set" (nothing is deleted). Continue?',
@@ -1409,6 +1441,24 @@
   function rackPlaceLabel(it, forLang = lang) { const p = rackPlaceOf(it); return p ? shelfName(p, forLang) : ''; }
   // One short place text: "ラックB · 2列 · 中段", or whatever is known.
   const placeText = it => rackPlaceLabel(it) || it.spot || rackLetterLabel(letterOf(it));
+  // ---------- Stack order ----------
+  // it.stack: higher is nearer the top. Records without it count as 0, newest on top.
+  const shelfKey = p => `${p.letter}.${p.column}.${p.level}`;
+  const byStack = (a, b) => (Number(b.stack) || 0) - (Number(a.stack) || 0) || (b.created || 0) - (a.created || 0) || (a.id < b.id ? -1 : 1);
+  function shelfPile(floorId, key, exceptId) {
+    return items.filter(i => { if (i.floorId !== floorId || i.id === exceptId) return false; const p = rackPlaceOf(i); return !!p && shelfKey(p) === key; }).sort(byStack);
+  }
+  const topStack = (floorId, p, exceptId) => shelfPile(floorId, shelfKey(p), exceptId).reduce((m, i) => Math.max(m, Number(i.stack) || 0), 0) + 1;
+  function itemsAbove(it) {
+    const p = it && it.id && rackPlaceOf(it); if (!p) return [];
+    const pile = shelfPile(it.floorId, shelfKey(p));
+    return pile.slice(0, Math.max(0, pile.findIndex(i => i.id === it.id)));
+  }
+  function showAbove(id, it) {
+    const up = itemsAbove(it);
+    $(id).classList.toggle('hidden', !up.length);
+    $(id).textContent = up.length ? t('moveFirst', { n: up.length, names: up.map(i => i.name).join(lang === 'ja' ? '、' : ', ') }) : '';
+  }
   let activeRack = 'A';   // rack shown in the panel
   let flashShelf = '';    // "A.1.upper" flashes after a scan
   function pickRack(letter) {
@@ -1440,18 +1490,19 @@
       if (!cells.has(key)) cells.set(key, []);
       cells.get(key).push(it);
     }
-    const itemHtml = it => {
+    const itemHtml = (it, tag = '') => {
       const sub = [it.qty !== '' && it.qty != null ? it.qty + (it.unit ? ' ' + it.unit : '') : '', it.thickness ? it.thickness + 'mm' : '', it.color].filter(Boolean).join(' · ');
-      return `<button type="button" class="rk-item ${status(it)} ${filtering && !matches(it, q) ? 'dim' : ''}" data-rack-id="${esc(it.id)}"><b>${esc(it.name)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</button>`;
+      return `<button type="button" class="rk-item ${status(it)} ${filtering && !matches(it, q) ? 'dim' : ''}" data-rack-id="${esc(it.id)}"><b>${esc(it.name)}</b>${typeof tag === 'string' ? tag : ''}${sub ? `<span>${esc(sub)}</span>` : ''}</button>`;
     };
     let grid = '<span></span>';
     for (let c = 1; c <= cfg.columns; c++) grid += `<span class="rk-h">${t('columnN', { n: c })}</span>`;
     for (const lv of cfg.levels) {
       grid += `<span class="rk-h">${levelName(lv)}</span>`;
       for (let c = 1; c <= cfg.columns; c++) {
-        const key = `${activeRack}.${c}.${lv}`, list = cells.get(key) || [];
+        const key = `${activeRack}.${c}.${lv}`, list = (cells.get(key) || []).sort(byStack);
+        const tag = i => list.length < 2 ? '' : i === 0 ? `<span class="st-tag">${t('stTop')}</span>` : i === list.length - 1 ? `<span class="st-tag low">${t('stLow')}</span>` : '';
         const cls = [list.length ? '' : 'empty', q && list.some(it => matches(it, q)) ? 'hit' : '', flashShelf === key ? 'flash' : ''].join(' ');
-        grid += `<div class="rk-cell ${cls}">${list.map(itemHtml).join('')}<button type="button" class="rk-add" data-add="${key}" aria-label="${esc(t('addHere', { p: shelfName({ letter: activeRack, column: c, level: lv }) }))}">＋${list.length ? '' : ' ' + t('rackEmpty')}</button></div>`;
+        grid += `<div class="rk-cell ${cls}">${list.map((it, i) => itemHtml(it, tag(i))).join('')}<div class="rk-btns">${list.length > 1 ? `<button type="button" class="rk-sort" data-sort="${key}" aria-label="${esc(t('stackSort'))}">⇅</button>` : ''}<button type="button" class="rk-add" data-add="${key}" aria-label="${esc(t('addHere', { p: shelfName({ letter: activeRack, column: c, level: lv }) }))}">＋${list.length ? '' : ' ' + t('rackEmpty')}</button></div></div>`;
       }
     }
     const looseHtml = (title, list) => list.length ? `<div class="rk-loose"><h3>${esc(title)}</h3><div>${list.map(itemHtml).join('')}</div></div>` : '';
@@ -1467,12 +1518,33 @@
     if (b.dataset.rackId) { openItem(items.find(it => it.id === b.dataset.rackId)); return; }
     if (b.dataset.tab) { activeRack = b.dataset.tab; if (rackFilter) rackFilter = activeRack; renderMap(); return; }
     if ('all' in b.dataset) { rackFilter = null; renderMap(); return; }
+    if (b.dataset.sort) { openStack(b.dataset.sort); return; }
     if (b.dataset.add) {
       const [letter, column, level] = b.dataset.add.split('.');
       openItem({ id: null, floorId: currentFloorId, ...(pinSpotFor(currentFloorId, letter) || {}), name: '', qty: '', unit: '', min: '', category: '', spot: '', notes: '', photo: '',
         rackId: oldRackId(rackCfg(currentFloorId, letter)), rackColumn: Number(column), rackLevel: level, rackLetter: letter });
     }
   });
+  let stackAt = null; // { floorId, key }
+  function renderStack() {
+    const pile = shelfPile(stackAt.floorId, stackAt.key), [letter, column, level] = stackAt.key.split('.');
+    $('stackTitle').textContent = shelfName({ letter, column, level });
+    $('stackList').innerHTML = pile.map((it, i) => `<div class="st-row ${it.id === stackAt.moved ? 'now' : ''}"><div class="nm">${esc(it.name)}<small>${esc([it.qty !== '' && it.qty != null ? it.qty + (it.unit ? ' ' + it.unit : '') : '', it.lotNo ? 'Lot ' + it.lotNo : ''].filter(Boolean).join(' · '))}</small></div>
+      <button type="button" data-dir="-1" data-id="${esc(it.id)}" aria-label="${esc(it.name + ' ' + t('stackUp'))}" ${i === 0 ? 'disabled' : ''}>▲</button><button type="button" data-dir="1" data-id="${esc(it.id)}" aria-label="${esc(it.name + ' ' + t('stackDown'))}" ${i === pile.length - 1 ? 'disabled' : ''}>▼</button></div>`).join('');
+  }
+  function openStack(key) { stackAt = { floorId: currentFloorId, key, moved: '' }; renderStack(); open('stackOverlay'); }
+  $('stackClose').onclick = () => close('stackOverlay');
+  $('stackList').onclick = async e => {
+    const b = e.target.closest('button[data-dir]'); if (!b || b.disabled) return;
+    const pile = shelfPile(stackAt.floorId, stackAt.key), i = pile.findIndex(x => x.id === b.dataset.id), j = i + Number(b.dataset.dir);
+    if (i < 0 || j < 0 || j >= pile.length) return;
+    [pile[i], pile[j]] = [pile[j], pile[i]];
+    stackAt.moved = b.dataset.id;
+    const now = Date.now(), changed = [];
+    pile.forEach((it, n) => { const v = pile.length - n; if (Number(it.stack) !== v) { it.stack = v; it.updated = now; changed.push(it); } });
+    renderStack(); renderMap();
+    for (const it of changed) await dbPut('items', it);
+  };
   // Where to put a pin for a rack: beside the pins already there, else by the rack's label on the plan.
   function pinSpotFor(floorId, letter, exceptId) {
     const near = items.filter(i => i.floorId === floorId && i.id !== exceptId && i.x != null && letterOf(i) === letter);
@@ -1809,6 +1881,7 @@
     $('fNotes').value = it.notes || '';
     $('fThick').value = it.thickness ?? ''; $('fColor').value = it.color || ''; $('fSupplier').value = it.supplier || '';
     setRackPlace(it);
+    showAbove('itemAbove', it);
     setPhoto(it.photo);
     $('deleteItemBtn').classList.toggle('hidden', !it.id);
     $('moveItemBtn').classList.toggle('hidden', !it.id);
@@ -1895,6 +1968,8 @@
       acNo: $('fAcNo').value.trim(), lotNo: $('fLotNo').value.trim(),
       ...(setPlace ? { rackId: newPlace ? oldRackId(selectedCfg()) : '', rackColumn: newPlace ? newPlace.column : 0,
         rackLevel: newPlace ? newPlace.level : '', rackLetter: selectedRackLetter } : {}),
+      // A new or moved material lands on top of the pile.
+      ...(newPlace && setPlace && (!editing.id || oldLabel !== newLabel) ? { stack: topStack(editing.floorId, newPlace, editing.id) } : {}),
       placeHistory,
       updated: now,
     });
@@ -1926,7 +2001,7 @@
         <div class="thumb" style="${it.photo ? `background-image:url('${it.photo}')` : ''}"></div>
         <div class="info">
           <div class="name">${esc(it.name)}</div>
-          <div class="sub">${[f ? f.name : '?', placeText(it), it.thickness ? it.thickness + ' mm' : '', it.color, it.supplier].filter(Boolean).map(esc).join(' · ')}</div>
+          <div class="sub">${[f ? f.name : '?', placeText(it), it.thickness ? it.thickness + ' mm' : '', it.color, it.supplier, itemsAbove(it).length ? t('aboveShort', { n: itemsAbove(it).length }) : ''].filter(Boolean).map(esc).join(' · ')}</div>
           <div style="margin-top:4px">${statusPill(status(it))}</div>
         </div>
         <div class="qty">${it.qty !== '' ? esc(it.qty) : '—'}<small>${esc(it.unit || '')}</small></div>
@@ -1947,7 +2022,7 @@
         <div class="thumb" style="${it.photo ? `background-image:url('${it.photo}')` : ''}"></div>
         <div class="info">
           <div class="name">${esc(it.name)}</div>
-          <div class="sub">${[f ? f.name : '?', placeText(it), it.thickness ? it.thickness + ' mm' : '', it.color, it.supplier].filter(Boolean).map(esc).join(' · ')}</div>
+          <div class="sub">${[f ? f.name : '?', placeText(it), it.thickness ? it.thickness + ' mm' : '', it.color, it.supplier, itemsAbove(it).length ? t('aboveShort', { n: itemsAbove(it).length }) : ''].filter(Boolean).map(esc).join(' · ')}</div>
           <div style="margin-top:4px">${statusPill(status(it))}</div>
         </div>
         <div class="qty">${it.qty !== '' ? esc(it.qty) : '—'}<small>${esc(it.unit || '')}</small></div>
@@ -1960,6 +2035,8 @@
     const el = e.target.closest('.list-item'); if (!el) return;
     const it = items.find(i => i.id === el.dataset.id);
     close('listOverlay');
+    const at = rackPlaceOf(it);
+    if (at) { flashShelfNow({ floorId: it.floorId, ...at }); $('rackView').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
     if (it.floorId !== currentFloorId) {
       currentFloorId = it.floorId; localStorage.setItem('mfm-floor', currentFloorId); zoom = 1; render();
     }
@@ -3398,7 +3475,7 @@ Ignore the date, worker name, signatures and any totals. If a row's handwriting 
   async function moveToShelf(it, p) {
     const now = Date.now(), from = rackPlaceLabel(it, 'en') || rackLetterLabel(letterOf(it), 'en'), to = shelfName(p, 'en');
     const next = { ...it, floorId: p.floorId, rackId: oldRackId(rackCfg(p.floorId, p.letter)), rackColumn: p.column, rackLevel: p.level, rackLetter: p.letter,
-      spot: to, updated: now, placeHistory: [...(Array.isArray(it.placeHistory) ? it.placeHistory : []), { from, to, at: now }] };
+      spot: to, stack: topStack(p.floorId, p, it.id), updated: now, placeHistory: [...(Array.isArray(it.placeHistory) ? it.placeHistory : []), { from, to, at: now }] };
     if (it.floorId !== p.floorId || letterOf(it) !== p.letter || it.x == null) {
       const spot = pinSpotFor(p.floorId, p.letter, it.id);
       if (spot) Object.assign(next, spot); else if (it.floorId !== p.floorId) { next.x = null; next.y = null; }
@@ -3416,6 +3493,7 @@ Ignore the date, worker name, signatures and any totals. If a row's handwriting 
     $('scanStepShelf').className = 'scan-step ' + (scan.place ? 'done' : it ? 'now' : '');
     $('scanUndoBtn').classList.toggle('hidden', !scan.undo);
     $('scanManualBtn').classList.toggle('hidden', !it);
+    showAbove('scanAbove', it);
   }
   async function onScan(text) {
     const hit = parseScan(text);
@@ -3500,7 +3578,7 @@ Ignore the date, worker name, signatures and any totals. If a row's handwriting 
     const cur = items.find(i => i.id === old.id);
     if (cur) {
       const back = { ...cur, updated: Date.now() };
-      for (const k of ['floorId', 'rackId', 'rackColumn', 'rackLevel', 'rackLetter', 'spot', 'x', 'y', 'placeHistory']) back[k] = old[k];
+      for (const k of ['floorId', 'rackId', 'rackColumn', 'rackLevel', 'rackLetter', 'spot', 'stack', 'x', 'y', 'placeHistory']) back[k] = old[k];
       await saveItemRecord(back); renderMap();
     }
     if (scan) { scan.last = ''; scanSay(t('scanUndone')); renderScan(); }
